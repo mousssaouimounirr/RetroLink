@@ -1,0 +1,6 @@
+package com.retrolink.messenger;
+import android.media.*;
+/** Synthesized original notification sounds, not copied from MSN. */
+final class RetroSound {
+ static void play(String type){new Thread(()->{try{int rate=22050;double[] notes=type.equals("buzz")?new double[]{185,240,185,240}:type.equals("online")?new double[]{659,880,1047}:type.equals("wink")?new double[]{523,784,1047,784}:new double[]{880,1175};int count=(int)(rate*.105);short[] pcm=new short[count*notes.length];for(int j=0;j<notes.length;j++){for(int i=0;i<count;i++){double t=i/(double)rate,env=Math.min(1,i/180.0)*Math.pow(1-i/(double)count,1.3);double f=notes[j];double wave=Math.sin(2*Math.PI*f*t)+.24*Math.sin(2*Math.PI*f*2*t);pcm[j*count+i]=(short)(wave*env*6500);}}AudioTrack a=new AudioTrack.Builder().setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).setAudioFormat(new AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(rate).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()).setTransferMode(AudioTrack.MODE_STATIC).setBufferSizeInBytes(pcm.length*2).build();a.write(pcm,0,pcm.length);a.play();try{Thread.sleep(120L+notes.length*105L);}finally{a.release();}}catch(Exception ignored){}},"retro-audio").start();}
+}
