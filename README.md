@@ -18,3 +18,6 @@ Android 8+; SDK 36. Java 17, AGP 8.13, Gradle 8.13. No third-party runtime depen
 
 ## 0.4.0-silver
 Rebuilt from the supplied screenshot of an MSN Messenger 7 beta-era window (the screenshot itself is dated October 3, 2004). Silver/white chrome, compact contact rows, side tabs, top chat toolbar, framed display pictures, bottom composer and profile banner. Android sizing is adapted for touch; artwork is independent and optional authorized assets can be imported. See CLASSIC_PACK.md. No claim of pixel equivalence or original Microsoft assets. Telegram remains disabled.
+
+## 0.5.0-classic
+Integrates MIT-licensed WhatsMSN artwork and a native port of its synthesized sound engine. 2005-inspired silver geometry retained instead of upstream's XP Luna chrome. See THIRD_PARTY_NOTICES.md. No network or original Microsoft assets bundled. Original-asset importer still overrides built-in art. Telegram not enabled.

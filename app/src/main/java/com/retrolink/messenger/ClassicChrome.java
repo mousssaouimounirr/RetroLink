@@ -16,16 +16,16 @@ final class ClassicChrome extends Drawable {
  @Override public void draw(Canvas c){Rect b=getBounds();if(b.isEmpty())return;c.save();c.translate(b.left,b.top);float w=b.width(),h=b.height();RectF r=new RectF(.5f,.5f,w-.5f,h-.5f);float rad=4*d;
  switch(type){
  case "window":
- fill(c,r,new String[]{"#FCFCFF","#F2F4FC","#D4D9EA"},rad);
- p.setColor(col("#D5DCEE"));Path wave=new Path();wave.moveTo(w,h*.55f);wave.cubicTo(w*.68f,h*.77f,w*.25f,h*.94f,0,h);wave.lineTo(w,h);wave.close();c.drawPath(wave,p);
- edge(c,r,"#778AA7",rad);if(w>4*d&&h>4*d)edge(c,new RectF(d*2,d*2,w-d*2,h-d*2),"#FFFFFF",rad);break;
+ fill(c,r,new String[]{"#FFFFFF","#DBEAF9","#CFE1F4"},rad);
+ p.setShader(new RadialGradient(w*1.1f,h*1.1f,Math.max(w,h)*.8f,new int[]{0xe6ffffff,0x00ffffff},null,Shader.TileMode.CLAMP));c.drawRect(r,p);p.setShader(null);p.setColor(col("#D1D8EA"));Path wave=new Path();wave.moveTo(w,h*.57f);wave.cubicTo(w*.74f,h*.70f,w*.55f,h*.93f,0,h);wave.lineTo(w,h);wave.close();c.drawPath(wave,p);
+ edge(c,r,"#91A7C1",rad);if(w>4*d&&h>4*d)edge(c,new RectF(d*2,d*2,w-d*2,h-d*2),"#FFFFFF",rad);break;
  case "title":
  fill(c,r,new String[]{"#FFFFFF","#F5F7FD","#D9E1EF"},rad);break;
  case "profile":
  fill(c,r,new String[]{"#FFFFFF","#F8F9FD","#D2D9EC","#F0F3FB"},rad);
  edge(c,r,"#ABB8CE",rad);break;
  case "toolbar":
- fill(c,r,new String[]{"#FFFFFF","#EFF3FB","#C5CFE3"},rad);
+ fill(c,r,new String[]{"#FFFFFF","#E9F0FA","#BDCDE2"},rad);
  p.setColor(col("#E6EBF6"));Path curve=new Path();curve.moveTo(w*.73f,h);curve.cubicTo(w*.82f,h*.85f,w*.79f,0,w*.95f,0);curve.lineTo(w,0);curve.lineTo(w,h);curve.close();c.drawPath(curve,p);edge(c,r,"#96A5BE",rad);break;
  case "rail":
  fill(c,r,new String[]{"#F9FAFE","#E0E6F3","#D4D9E9"},rad);
@@ -39,7 +39,7 @@ final class ClassicChrome extends Drawable {
  fill(c,r,new String[]{"#A3AEBE","#F9FAFE","#D8DFEC"},6*d);edge(c,r,"#6F809B",6*d);
  if(w>4*d&&h>4*d)edge(c,new RectF(2*d,2*d,w-2*d,h-2*d),"#FFFFFF",4*d);break;
  case "paper":
- p.setColor(Color.WHITE);c.drawRect(r,p);edge(c,r,"#7F90AB",1*d);break;
+ p.setColor(Color.WHITE);c.drawRect(r,p);edge(c,r,"#7F9DB9",1*d);break;
  default:
  fill(c,r,new String[]{"#F6F8FD","#D5DDEE"},rad);edge(c,r,"#A6B3C9",rad);break;
  }c.restore();}
