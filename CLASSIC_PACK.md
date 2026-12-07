@@ -3,7 +3,7 @@
 RetroLink deliberately ships original fallback artwork and sounds. Microsoft artwork, icons, sounds, photos and logos are not included. A public GitHub repository does not establish a license for third-party media. Only import resources you have the right to use. This ZIP stays in app-private storage; no uploads, network requests or executable files.
 
 ## Import
-Create a ZIP with flat filenames (no directories), select Herramientas → Importar recursos clásicos. Restart is not needed. Herramientas → Quitar recursos importados restores the fallback assets. Each import replaces the previous pack. Maximum 4 MB per file and 30 MB total uncompressed, 300 ZIP entries. Images up to 2048×2048. PNG/GIF/WebP (GIF currently shown as first frame); WAV/MP3/OGG for audio. Unrecognized files ignored.
+Create a ZIP with flat filenames (no directories), select Herramientas → Importar recursos clásicos. Restart is not needed. Herramientas → Quitar recursos importados restores the fallback assets. Each import replaces the previous pack. Maximum 4 MB per file and 30 MB total uncompressed, 300 ZIP entries. Images up to 2048×2048. PNG/GIF/WebP (GIF animation for icons and inline emoticons up to 512×512; animated PNG not supported); WAV/MP3/OGG for audio. Unrecognized files ignored.
 
 | Filename base | Use |
 | --- | --- |
@@ -25,4 +25,7 @@ Emoticon order: 0 = :-); 1 = :-D; 2 = ;-) ; 3 = :-P; 4 = :-O; 5 = :-(; 6 = ;_;; 
 - https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks (brand policy)
 
 ## Limitations
-Import is for prepared ZIPs, not an MSI/EXE extractor. No original resource ZIP is supplied. Animated GIF/SWF winks not yet supported; local winks use the existing vector animation. Screens need physical device comparison. Production app identity must remain independent.
+Import is for prepared ZIPs, not an MSI/EXE extractor. No original resource ZIP is supplied. SWF winks not yet supported; local winks use the existing vector animation or imported animated GIF for its corresponding icon. Screens need physical device comparison. Production app identity must remain independent.
+
+## Automatic pack preparation
+On a PC, use `python tools/make_classic_pack.py path/to/local/assets classic.zip`. The script recognizes the classic English emoticon filenames and already-mapped filenames. It does not retrieve material or extract installers. Import the resulting ZIP on Android. The named archive includes newer Live Messenger assets, so check the exact version before treating them as 7.5 references.
