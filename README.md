@@ -15,3 +15,6 @@ Android 8+; SDK 36. Java 17, AGP 8.13, Gradle 8.13. No third-party runtime depen
 - Test send/receive demo nudges, sound and haptic toggle, winks, keyboard and back navigation.
 - Verify small and large portrait screens, landscape, accessibility, and compare with MSN 7.5 screenshots.
 - Telegram transport, push notifications, real attachments, voice/video calls, real contact presence, production privacy review and signed release are not yet implemented.
+
+## 0.4.0-silver
+Rebuilt from the supplied screenshot of an MSN Messenger 7 beta-era window (the screenshot itself is dated October 3, 2004). Silver/white chrome, compact contact rows, side tabs, top chat toolbar, framed display pictures, bottom composer and profile banner. Android sizing is adapted for touch; artwork is independent and optional authorized assets can be imported. See CLASSIC_PACK.md. No claim of pixel equivalence or original Microsoft assets. Telegram remains disabled.

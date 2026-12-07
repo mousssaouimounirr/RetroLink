@@ -11,7 +11,7 @@ final class ClassicAssets {
  static ClassicAssets instance;
  final Context context; final File directory;
  final Map<String,Bitmap> images=new HashMap<>(); final Map<String,Movie> movies=new HashMap<>();
- static final Set<String> ALLOWED=new HashSet<>(Arrays.asList("logo","login","watermark","buddy0","buddy1","buddy2","buddy3","buddy4","avatar0","avatar1","avatar2","avatar3","avatar4","avatar5","avatar6","avatar7","avatar8","avatar9","avatar10","avatar11","avatar12","avatar13","avatar14","avatar15","mail","file","font","buzz","wink","chat","video","voice","games","activities","add","message","online"));
+ static final Set<String> ALLOWED=new HashSet<>(Arrays.asList("logo","login","watermark","buddy0","buddy1","buddy2","buddy3","buddy4","avatar0","avatar1","avatar2","avatar3","avatar4","avatar5","avatar6","avatar7","avatar8","avatar9","avatar10","avatar11","avatar12","avatar13","avatar14","avatar15","mail","file","font","buzz","wink","chat","video","voice","games","activities","bell","news","media","add","message","online"));
  ClassicAssets(Context c){context=c.getApplicationContext();directory=new File(context.getFilesDir(),"classic-pack");}
  static boolean permitted(String name){return name.matches("(emoticon(?:[0-9]|[1-9][0-9]))\\.(png|gif|webp)")||((name.matches("[a-z0-9]+\\.(png|gif|webp|wav|mp3|ogg)"))&&ALLOWED.contains(name.substring(0,name.lastIndexOf('.'))));}
  synchronized File file(String key,String...ext){for(String e:ext){File f=new File(directory,key+"."+e);if(f.isFile())return f;}return null;}
